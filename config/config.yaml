@@ -1,0 +1,56 @@
+# Configuración del Sistema de Monitoreo con IA
+
+# Configuración de recolección de datos
+data_collection:
+  interval_seconds: 1  # Intervalo entre muestras
+  default_duration: 600  # Duración por defecto (10 minutos)
+  output_path: "data/raw/system_metrics.csv"
+
+# Configuración de preprocesamiento
+preprocessing:
+  scaler_type: "standard"  # 'standard' o 'minmax'
+  window_sizes: [5, 10, 20]  # Ventanas para rolling statistics
+  create_features: true
+
+  # Umbrales para etiquetas de sobrecarga
+  thresholds:
+    cpu_percent: 80
+    memory_percent: 85
+    disk_percent: 90
+
+# Configuración de modelos
+models:
+  # Random Forest
+  random_forest:
+    n_estimators: 100
+    max_depth: 20
+    random_state: 42
+    test_size: 0.2
+
+  # LSTM
+  lstm:
+    sequence_length: 10
+    lstm_units: 64
+    dropout_rate: 0.3
+    epochs: 50
+    batch_size: 32
+    validation_split: 0.2
+
+# Configuración de entrenamiento
+training:
+  models_output_dir: "data/models_trained"
+  plots_output_dir: "data/models_trained/plots"
+  processed_data_dir: "data/processed"
+
+# Configuración del dashboard
+dashboard:
+  page_title: "Sistema de Monitoreo con IA"
+  default_update_interval: 2  # segundos
+  default_history_size: 30  # muestras
+  default_model: "rf"  # 'rf' o 'lstm'
+
+# Configuración de logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_dir: "logs"
+  log_file: "system_monitor.log"

@@ -1,0 +1,10 @@
+{
+    "platform": "Windows",
+    "platform_version": "10.0.19041",
+    "architecture": "AMD64",
+    "processor": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+    "cpu_count": 12,
+    "cpu_count_physical": 6,
+    "total_memory_gb": 31.952247619628906,
+    "total_disk_gb": 1199.9999961853027
+}
